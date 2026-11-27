@@ -12,11 +12,17 @@ A clinical decision support application designed to estimate **30-day all-cause 
 ## 📌 Architecture Overview
 
 ```mermaid
-graph LR
-    User[Clinician / Care Coordinator] -->|Browser :5173| Frontend[React 19 + Vite]
-    Frontend -->|REST API :5080| Backend[ASP.NET Core Web API]
-    Backend -->|Internal REST :8000| MLService[FastAPI ML Service]
-    MLService -->|Inference & SHAP| ModelBundle[Frozen XGBoost Pipeline & Metadata]
+flowchart TD
+    User["👤 Clinician / Care Coordinator"]
+    Frontend["💻 Frontend (React 19 + Vite)<br/>Port: 5173"]
+    Backend["⚙️ Backend API (ASP.NET Core Web API)<br/>Port: 5080"]
+    MLService["🧠 ML Service (FastAPI + Python)<br/>Port: 8000"]
+    ModelBundle[("📦 Model Bundle<br/>XGBoost Pipeline + SHAP Values")]
+
+    User -->|Browser UI| Frontend
+    Frontend -->|REST API /api| Backend
+    Backend -->|Internal HTTP /predict| MLService
+    MLService -->|Inference & Feature Attribution| ModelBundle
 ```
 
 ### System Services & Default Ports
