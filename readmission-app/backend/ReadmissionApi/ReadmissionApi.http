@@ -1,0 +1,23 @@
+@api = http://localhost:5080
+
+### Is the backend up, and can it reach the ML service?
+GET {{api}}/api/health
+
+### Model name, thresholds and cross-validated performance
+GET {{api}}/api/model-info
+
+### Predict one encounter (the high-risk demo patient)
+POST {{api}}/api/predictions
+Content-Type: application/json
+
+{
+  "encounter_id": "134913114", "race": "AfricanAmerican", "gender": "Female", "age": "[40-50)",
+  "admission_type_id": 1, "discharge_disposition_id": 1, "admission_source_id": 4,
+  "medical_specialty": "Nephrology", "time_in_hospital": 10, "num_lab_procedures": 29, "num_procedures": 3,
+  "num_medications": 33, "number_outpatient": 1, "number_emergency": 0, "number_inpatient": 9,
+  "number_diagnoses": 9, "diag_1": "486", "diag_2": "790", "diag_3": "996",
+  "insulin": "Down", "change": "Ch", "diabetesMed": "Yes"
+}
+
+### Recent predictions
+GET {{api}}/api/predictions/history?take=10
