@@ -32,6 +32,7 @@ flowchart TD
 | **Frontend** | React 19, Vite | `readmission-app/frontend` | `http://localhost:5173` | Responsive clinical dashboard, EHR export, dark mode |
 | **Backend** | .NET 10 (C#) | `readmission-app/backend/ReadmissionApi` | `http://localhost:5080` | Gateway API, validation, in-memory audit store |
 | **ML Service** | Python 3, FastAPI, XGBoost | `readmission-app/ml-service` | `http://localhost:8000` | Model inference, SHAP explanations, calibration |
+| **Resources** | Data & Documentation | `resources/` | — | Datasets, Jupyter pipeline notebooks, and project reports |
 
 ---
 

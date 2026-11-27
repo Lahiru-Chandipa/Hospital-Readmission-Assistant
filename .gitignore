@@ -3,6 +3,9 @@
 .AppleDouble
 .LSOverride
 
+# Jupyter Checkpoints
+**/.ipynb_checkpoints/
+
 # .NET & C#
 **/bin/
 **/obj/
